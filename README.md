@@ -1,46 +1,135 @@
-# Getting Started with Create React App
+# Tree View Component
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Objective
 
-## Available Scripts
+Build a fully functional Tree View component similar to a file explorer or other hierarchical structures.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features Implemented
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+1. Expand / Collapse Nodes
+   - Parent nodes can be expanded or collapsed.
+   - Expand icon changes dynamically based on state.
+   - Recursive rendering of tree nodes.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+2. Add New Node
+   - Users can add child nodes to any parent node.
+   - Node name is entered via a prompt.
+   - New node is added at the correct hierarchy level.
 
-### `npm test`
+3. Remove Node
+   - Any node can be deleted.
+   - Deleting a node removes its entire subtree.
+   - Confirmation is shown before deletion.
+   - Implemented using recursive tree traversal with lifted state.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+4. Edit Node Name
+   - Node name can be edited inline.
+   - Double-click interaction (or edit mode) supported.
 
-### `npm run build`
+5. Lazy Loading
+   - Child nodes are loaded only when a parent is expanded.
+   - Async behavior simulated using `setTimeout`.
+   - Loading indicator shown during fetch.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+6. Clean & Improved UI
+   - Card-based layout for nodes.
+   - Visual hierarchy with indentation and connectors.
+   - Hover effects and action icons.
+   - Minimal CSS without heavy UI libraries.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+> ⚠️ Partially implemented / Not implemented
+>
+> - Drag & Drop support for reordering or moving nodes across parents is not implemented (reason: time constraints). The data structure and state management are designed to support this enhancement in the future.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Technical Details
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- Framework: React
+- Language: TypeScript
+- State management: React `useState`
+- Architecture: `TreeView` (owns state & logic) → `TreeNode` (presentation + callbacks)
+- Data model: Recursive tree structure using TypeScript interfaces
+- Libraries: None (except React)
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Project Structure
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```
+src/
+ ├─ components/
+ │   └─ TreeView/
+ │       ├─ TreeView.tsx
+ │       ├─ TreeNode.tsx
+ │       ├─ types.ts
+ │       ├─ mockData.ts
+ │       └─ treeView.css
+ ├─ App.tsx
+ └─ index.tsx
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## How to run the project
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Prerequisites: Node.js (12+) and npm or yarn.
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Run the development server
+
+```bash
+npm start
+```
+
+Open your browser at: http://localhost:3000
+
+3. Build for production
+
+```bash
+npm run build
+```
+
+---
+
+## Usage
+
+- Click the triangle icon to expand/collapse a node.
+- Click ➕ on a node to add a child (you will be prompted for the name).
+- Click 🗑 on a node to delete the node and its children (a confirmation dialog appears).
+- Double-click (or use edit mode) to rename a node inline.
+
+---
+
+## Design decisions
+
+- Tree state is lifted to `TreeView` to make recursive add/delete operations straightforward and to keep `TreeNode` reusable and focused on presentation.
+- Recursive helper functions are used to immutably add and remove nodes at any depth.
+- UI focuses on clarity and simplicity; minimal CSS was used so the component is easy to adapt.
+
+---
+
+## Future improvements
+
+- Add drag & drop using `@dnd-kit/core` or `react-beautiful-dnd` for reordering and moving nodes.
+- Persist tree state to a backend or localStorage.
+- Add keyboard accessibility and ARIA attributes.
+- Improve animations, transitions, and visual polish.
+
+---
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome. Feel free to open a PR.
+
+---
+
+## License
+
+MIT
