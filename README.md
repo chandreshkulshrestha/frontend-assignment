@@ -1,80 +1,88 @@
-# Tree View Component
+# Front-End Developer Assignment
 
-## Objective
+A small React + TypeScript project implementing two independent components: a Tree View and a Kanban Board. Focus is on clean component design, recursive data handling, and maintainable state management.
 
-Build a fully functional Tree View component similar to a file explorer or other hierarchical structures.
+## Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+  - [Tree View](#tree-view)
+  - [Kanban Board](#kanban-board)
+- [Technical Details](#technical-details)
+- [Project Structure](#project-structure)
+- [How to Run](#how-to-run)
+- [Design Decisions](#design-decisions)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
 
 ---
 
-## Features Implemented
+## Overview
 
-1. Expand / Collapse Nodes
-   - Parent nodes can be expanded or collapsed.
-   - Expand icon changes dynamically based on state.
-   - Recursive rendering of tree nodes.
+This repository contains solutions for a front-end assignment implemented with React and TypeScript. Both components are designed to be reusable and independent so they can be extracted or extended easily.
 
-2. Add New Node
-   - Users can add child nodes to any parent node.
-   - Node name is entered via a prompt.
-   - New node is added at the correct hierarchy level.
+## Features
 
-3. Remove Node
-   - Any node can be deleted.
-   - Deleting a node removes its entire subtree.
-   - Confirmation is shown before deletion.
-   - Implemented using recursive tree traversal with lifted state.
+### Tree View
+- Objective: Build a hierarchical tree component similar to a file explorer.
+- Implemented:
+  - Expand / collapse nodes with dynamic icon.
+  - Recursive rendering of nodes.
+  - Add child nodes (prompt for name).
+  - Delete nodes and their entire subtree (with confirmation).
+  - Inline edit of node name (double-click / edit mode).
+  - Lazy loading simulation: child nodes fetched on expand (simulated with `setTimeout`).
+  - Clean, minimal CSS for visual hierarchy and action icons.
 
-4. Edit Node Name
-   - Node name can be edited inline.
-   - Double-click interaction (or edit mode) supported.
+> Partially implemented / Not implemented: Drag & drop for reordering/moving nodes.
 
-5. Lazy Loading
-   - Child nodes are loaded only when a parent is expanded.
-   - Async behavior simulated using `setTimeout`.
-   - Loading indicator shown during fetch.
+### Kanban Board
+- Objective: Create a Kanban board with default columns: Todo, In Progress, Done.
+- Implemented:
+  - Add cards to any column (prompt for title).
+  - Delete individual cards.
+  - Inline edit card title (double-click and save on blur).
+  - Responsive layout (columns stack on small screens).
+  - Simple, modern CSS styling with hover effects.
 
-6. Clean & Improved UI
-   - Card-based layout for nodes.
-   - Visual hierarchy with indentation and connectors.
-   - Hover effects and action icons.
-   - Minimal CSS without heavy UI libraries.
-
-> ⚠️ Partially implemented / Not implemented
->
-> - Drag & Drop support for reordering or moving nodes across parents is not implemented (reason: time constraints). The data structure and state management are designed to support this enhancement in the future.
+> Partially implemented / Not implemented: Drag & drop for moving cards across columns.
 
 ---
 
 ## Technical Details
-
 - Framework: React
 - Language: TypeScript
 - State management: React `useState`
-- Architecture: `TreeView` (owns state & logic) → `TreeNode` (presentation + callbacks)
-- Data model: Recursive tree structure using TypeScript interfaces
-- Libraries: None (except React)
-
+- Architecture:
+  - TreeView (state + logic) → TreeNode (presentational)
+  - KanbanBoard → Column → Card
+- No external UI libraries used (keeps the implementation minimal and portable).
 
 ## Project Structure
 
 ```
 src/
  ├─ components/
- │   └─ TreeView/
- │       ├─ TreeView.tsx
- │       ├─ TreeNode.tsx
+ │   ├─ TreeView/
+ │   │   ├─ TreeView.tsx
+ │   │   ├─ TreeNode.tsx
+ │   │   ├─ types.ts
+ │   │   ├─ mockData.ts
+ │   │   └─ treeView.css
+ │   └─ KanbanBoard/
+ │       ├─ KanbanBoard.tsx
+ │       ├─ Column.tsx
+ │       ├─ Card.tsx
  │       ├─ types.ts
- │       ├─ mockData.ts
- │       └─ treeView.css
+ │       └─ kanban.css
  ├─ App.tsx
  └─ index.tsx
 ```
 
 ---
 
-## How to run the project
+## How to Run
 
-Prerequisites: Node.js (12+) and npm or yarn.
+Prerequisites: Node.js (v12+), npm or yarn.
 
 1. Install dependencies
 
@@ -82,7 +90,7 @@ Prerequisites: Node.js (12+) and npm or yarn.
 npm install
 ```
 
-2. Run the development server
+2. Start development server
 
 ```bash
 npm start
@@ -98,38 +106,24 @@ npm run build
 
 ---
 
-## Usage
+## Design Decisions
+- State is lifted to parent components (`TreeView`, `KanbanBoard`) to simplify updates and keep children presentational and reusable.
+- Recursive helper functions are used for immutably adding/removing nodes at any depth in the tree.
+- Minimal styling avoids heavy dependencies and makes the components easy to adapt.
 
-- Click the triangle icon to expand/collapse a node.
-- Click ➕ on a node to add a child (you will be prompted for the name).
-- Click 🗑 on a node to delete the node and its children (a confirmation dialog appears).
-- Double-click (or use edit mode) to rename a node inline.
-
----
-
-## Design decisions
-
-- Tree state is lifted to `TreeView` to make recursive add/delete operations straightforward and to keep `TreeNode` reusable and focused on presentation.
-- Recursive helper functions are used to immutably add and remove nodes at any depth.
-- UI focuses on clarity and simplicity; minimal CSS was used so the component is easy to adapt.
+## Future Improvements
+- Add drag & drop with `@dnd-kit/core` or `react-beautiful-dnd` for richer interactions.
+- Persist data using localStorage or a backend API.
+- Add keyboard accessibility and ARIA support.
+- Improve animations and UI polish.
 
 ---
 
-## Future improvements
-
-- Add drag & drop using `@dnd-kit/core` or `react-beautiful-dnd` for reordering and moving nodes.
-- Persist tree state to a backend or localStorage.
-- Add keyboard accessibility and ARIA attributes.
-- Improve animations, transitions, and visual polish.
-
----
-
-## Contributing
-
-Contributions, issues, and feature requests are welcome. Feel free to open a PR.
+## Author
+Chandresh Kulshrestha
+Front-End / Full-Stack Developer — React • TypeScript • JavaScript
 
 ---
 
 ## License
-
 MIT
